@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fake News Detector for Students</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="header-content">
+                <i class="fas fa-shield-alt"></i>
+                <h1>Fake News Detector</h1>
+                <p class="subtitle">AI-Powered Credibility Analysis for Students</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <!-- Input Section -->
+            <div class="input-section">
+                <h2><i class="fas fa-newspaper"></i> Analyze an Article</h2>
+                
+                <div class="input-tabs">
+                    <button class="tab-btn active" onclick="switchTab('text')">
+                        <i class="fas fa-align-left"></i> Paste Text
+                    </button>
+                    <button class="tab-btn" onclick="switchTab('url')">
+                        <i class="fas fa-link"></i> Enter URL
+                    </button>
+                </div>
+
+                <div id="text-tab" class="tab-content active">
+                    <textarea 
+                        id="article-text" 
+                        placeholder="Paste the article text here..."
+                        rows="8"
+                    ></textarea>
+                </div>
+
+                <div id="url-tab" class="tab-content">
+                    <input 
+                        type="url" 
+                        id="article-url" 
+                        placeholder="https://example.com/news-article"
+                    >
+                    <p class="url-note">
+                        <i class="fas fa-info-circle"></i> 
+                        Note: URL analysis checks the domain credibility. For full analysis, paste the article text.
+                    </p>
+                </div>
+
+                <button class="analyze-btn" onclick="analyzeArticle()">
+                    <i class="fas fa-search"></i> Analyze Article
+                </button>
+            </div>
+
+            <!-- Loading Indicator -->
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+                <p>Analyzing article credibility...</p>
+            </div>
+
+            <!-- Results Section -->
+            <div id="results" class="results hidden">
+                <h2><i class="fas fa-chart-line"></i> Analysis Results</h2>
+                
+                <!-- Credibility Score -->
+                <div class="score-card">
+                    <div class="score-display">
+                        <div class="score-circle" id="score-circle">
+                            <span id="score-value">0</span>
+                            <span class="score-label">/ 100</span>
+                        </div>
+                        <div class="score-info">
+                            <h3 id="score-rating">RATING</h3>
+                            <p id="score-recommendation"></p>
+                        </div>
+                    </div>
+                    
+                    <div class="score-bar-container">
+                        <div class="score-bar" id="score-bar"></div>
+                    </div>
+                </div>
+
+                <!-- Warnings and Positive Indicators -->
+                <div class="indicators-grid">
+                    <div class="indicator-card warnings-card">
+                        <h3><i class="fas fa-exclamation-triangle"></i> Concerns</h3>
+                        <ul id="warnings-list"></ul>
+                    </div>
+                    
+                    <div class="indicator-card positive-card">
+                        <h3><i class="fas fa-check-circle"></i> Positive Indicators</h3>
+                        <ul id="positive-list"></ul>
+                    </div>
+                </div>
+
+                <!-- Summary -->
+                <div class="summary-card">
+                    <h3><i class="fas fa-file-alt"></i> Article Summary</h3>
+                    <p id="summary-text"></p>
+                    <div class="meta-info">
+                        <span><i class="fas fa-book"></i> Word Count: <strong id="word-count">0</strong></span>
+                        <span><i class="fas fa-calendar"></i> Analyzed: <strong id="analysis-date">-</strong></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Educational Tips -->
+            <div class="tips-section">
+                <h2><i class="fas fa-lightbulb"></i> Tips for Identifying Fake News</h2>
+                <div class="tips-grid" id="tips-grid">
+                    <!-- Tips will be loaded dynamically -->
+                </div>
+            </div>
+
+            <!-- Footer Info -->
+            <div class="info-section">
+                <h3><i class="fas fa-info-circle"></i> How It Works</h3>
+                <div class="how-it-works">
+                    <div class="step">
+                        <i class="fas fa-search-plus"></i>
+                        <h4>Source Analysis</h4>
+                        <p>Checks if the source is a recognized credible news organization</p>
+                    </div>
+                    <div class="step">
+                        <i class="fas fa-language"></i>
+                        <h4>Language Analysis</h4>
+                        <p>Detects clickbait, emotional manipulation, and sensationalism</p>
+                    </div>
+                    <div class="step">
+                        <i class="fas fa-quote-right"></i>
+                        <h4>Citation Check</h4>
+                        <p>Looks for proper attribution and quoted sources</p>
+                    </div>
+                    <div class="step">
+                        <i class="fas fa-spell-check"></i>
+                        <h4>Quality Assessment</h4>
+                        <p>Evaluates grammar, spelling, and content depth</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer>
+            <p>
+                <i class="fas fa-graduation-cap"></i> 
+                Fake News Detector - Empowering Students with Media Literacy
+            </p>
+            <p class="disclaimer">
+                This tool provides automated analysis and should be used as a guide. 
+                Always use critical thinking and verify important claims with multiple sources.
+            </p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
